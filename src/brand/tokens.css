@@ -1,0 +1,48 @@
+/* M:ARU brand tokens — shared by the cafe site and M:ARU Play.
+   95% sunlit white + pale wood + plants, 5% hanok (maru floor, lattice shadows, hanji, baekja white). */
+:root {
+  /* surfaces */
+  --maru-white: #fbf8f3;      /* warm paper white */
+  --maru-hanji: #f4efe6;      /* hanji-tinted panel */
+  --maru-baekja: #eef0ec;     /* cool porcelain white */
+
+  /* wood */
+  --maru-oak-light: #e3cfb4;
+  --maru-oak: #b88a5a;
+  --maru-oak-deep: #7a5634;
+
+  /* accents */
+  --maru-leaf: #6f8f63;       /* potted plants */
+  --maru-sun: #f6d58e;        /* morning sunlight */
+  --maru-ink: #2b2620;        /* text */
+  --maru-ink-soft: #6b6259;
+
+  /* type */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* shape & motion */
+  --radius-s: 8px;
+  --radius-m: 16px;
+  --radius-l: 28px;
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--maru-white);
+  color: var(--maru-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.wordmark .colon { color: var(--maru-oak); }

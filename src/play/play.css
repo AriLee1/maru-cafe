@@ -1,0 +1,9 @@
+.play { min-height: 100vh; background: radial-gradient(ellipse at 70% 0%, var(--maru-sun) 0%, transparent 50%), var(--maru-white); }
+.play-top { display: flex; justify-content: space-between; padding: 20px 24px; font-size: 15px; }
+.back { text-decoration: none; color: var(--maru-ink-soft); }
+.play-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; padding: 48px 24px; max-width: 960px; margin: 0 auto; }
+.game-card { background: var(--maru-hanji); border-radius: var(--radius-l); padding: 40px 32px; text-align: center; }
+.game-card h2 { font-family: var(--font-display); font-weight: 500; font-size: 32px; margin: 12px 0; }
+.game-card p { color: var(--maru-ink-soft); line-height: 1.6; }
+.game-emoji { font-size: 72px; }
+.soon { display: inline-block; margin-top: 12px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--maru-oak); }
