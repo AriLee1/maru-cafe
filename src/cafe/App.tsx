@@ -1,15 +1,20 @@
 import { Wordmark } from '../components/Wordmark'
+import { cafeNow } from '../lib/cafeTime'
+import { Hero } from './hero/Hero'
 import { Menu } from './sections/Menu'
-import { SunClock } from './sections/SunClock'
+import { Visit } from './sections/Visit'
 
 export function App() {
+  const { isOpen } = cafeNow()
   return (
     <>
       <header className="topbar">
         <Wordmark className="topbar-logo" />
         <nav>
           <a href="#menu">Menu</a>
-          <a href="#hours">Hours</a>
+          <a href="#hours" className={`open-pill ${isOpen ? 'is-open' : ''}`}>
+            {isOpen ? 'Open now' : 'Closed'}
+          </a>
           <a href="./play/" className="play-link" aria-label="M:ARU Play mini games">
             🥯☕ Play
           </a>
@@ -17,29 +22,12 @@ export function App() {
       </header>
 
       <main>
-        {/* TODO: replace with the scroll-scrub entrance film (Higgsfield) */}
-        <section className="hero">
-          <p className="eyebrow">Bagels & Signature Lattes</p>
-          <h1>
-            <Wordmark />
-          </h1>
-          <p className="lede">A sunlit room, a wooden floor, a really good latte.</p>
-          <p className="scroll-hint">Scroll to step inside ↓</p>
-        </section>
-
-        <section className="story">
-          <h2>Korean latte craft, fresh-baked bagels</h2>
-          <p>
-            Maru is the warm wooden floor of a traditional Korean home — the spot where light
-            pools in the morning. We brought that feeling, and the latte craft of Korea’s cafes,
-            to a bright little bagel house.
-          </p>
-        </section>
+        <Hero />
 
         <section className="signature">
           <p className="eyebrow">Signature</p>
           <h2>M:ARU Cream Latte</h2>
-          <p>House sweet cream over a silky, carefully pulled latte.</p>
+          <p>House sweet cream over a silky, carefully pulled latte — Korean cafe craft in every cup.</p>
         </section>
 
         <Menu />
@@ -50,7 +38,7 @@ export function App() {
           <p>Coming soon — stack your favorite fillings and we’ll match you to a sandwich.</p>
         </section>
 
-        <SunClock />
+        <Visit />
       </main>
 
       <footer className="footer">
