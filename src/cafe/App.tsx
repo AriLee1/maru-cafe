@@ -1,20 +1,17 @@
+import { useState } from 'react'
 import { Wordmark } from '../components/Wordmark'
-import { cafeNow } from '../lib/cafeTime'
 import { Hero } from './hero/Hero'
 import { Menu } from './sections/Menu'
 import { Visit } from './sections/Visit'
 
 export function App() {
-  const { isOpen } = cafeNow()
+  // The corner logo waits until the hero's big M:ARU has scrolled by.
+  const [showLogo, setShowLogo] = useState(false)
   return (
     <>
-      <header className="topbar">
+      <header className={`topbar ${showLogo ? 'show-logo' : ''}`}>
         <Wordmark className="topbar-logo" />
         <nav>
-          <a href="#menu">Menu</a>
-          <a href="#hours" className={`open-pill ${isOpen ? 'is-open' : ''}`}>
-            {isOpen ? 'Open now' : 'Closed'}
-          </a>
           <a href="./play/" className="play-link" aria-label="M:ARU Play mini games">
             🥯☕ Play
           </a>
@@ -22,7 +19,7 @@ export function App() {
       </header>
 
       <main>
-        <Hero />
+        <Hero onWordmarkPassed={setShowLogo} />
 
         <section className="signature">
           <p className="eyebrow">Signature</p>

@@ -4,3 +4,8 @@ dist
 *.local
 .vscode/*
 !.vscode/extensions.json
+
+# raw Higgsfield renders (compressed copies live in public/assets/film/)
+film-src/
+
+*.tsbuildinfo

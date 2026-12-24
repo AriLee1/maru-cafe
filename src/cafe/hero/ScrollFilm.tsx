@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { film } from './film'
+import { FILM_INTRO, film } from './film'
 
 /**
  * Plays the entrance film at the speed of the visitor's scroll.
@@ -37,13 +37,33 @@ export function ScrollFilm({ progress }: { progress: React.MutableRefObject<numb
     }
     window.addEventListener('touchstart', prime, { passive: true })
 
+    // One seek in flight at a time. While the decoder is busy, only the latest
+    // target is remembered (`pending`) and applied when 'seeked' fires, so fast
+    // scrolling never piles up stale seeks.
+    const HALF_FRAME = 1 / 48 // the film is 24 fps
+    let pending: number | null = null
+    const seek = (t: number) => {
+      if (video.seeking) pending = t
+      else if (Math.abs(video.currentTime - t) > HALF_FRAME) video.currentTime = t
+    }
+    const onSeeked = () => {
+      if (pending === null) return
+      const t = pending
+      pending = null
+      seek(t)
+    }
+    video.addEventListener('seeked', onSeeked)
+
     let shown = 0
     const tick = () => {
       const d = video.duration
-      if (d && !video.seeking) {
-        const target = progress.current * (d - 0.05)
-        shown += (target - shown) * 0.18 // ease toward the scroll position
-        if (Math.abs(video.currentTime - shown) > 1 / 60) video.currentTime = shown
+      if (d) {
+        // hold the first frame through the logo intro, then play across the rest
+        const f = Math.min(1, Math.max(0, (progress.current - FILM_INTRO) / (1 - FILM_INTRO)))
+        const target = f * (d - 0.05)
+        shown += (target - shown) * 0.08 // ease toward the scroll position
+        if (Math.abs(target - shown) < 0.001) shown = target
+        seek(shown)
       }
       raf = requestAnimationFrame(tick)
     }
@@ -52,6 +72,7 @@ export function ScrollFilm({ progress }: { progress: React.MutableRefObject<numb
     return () => {
       cancelled = true
       cancelAnimationFrame(raf)
+      video.removeEventListener('seeked', onSeeked)
       window.removeEventListener('touchstart', prime)
       if (objectUrl) URL.revokeObjectURL(objectUrl)
     }

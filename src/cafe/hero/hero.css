@@ -1,5 +1,5 @@
 /* ───────── Hero: sticky stage, scroll film, sunlight ───────── */
-.hero { position: relative; height: 320vh; padding: 0 !important; max-width: none !important; }
+.hero { position: relative; height: 750vh; padding: 0 !important; max-width: none !important; }
 .hero-stage {
   --p: 0; --sun-x: 0.4; --sun-y: 0.12;
   position: sticky; top: 0; height: 100vh; overflow: hidden;
@@ -61,6 +61,7 @@
 
 /* ── sunlight layers (all follow --sun-x / --sun-y) ── */
 .sun-glow {
+  display: none;
   position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
   background: radial-gradient(
     circle at calc(var(--sun-x) * 100%) calc(var(--sun-y) * 100%),
@@ -106,10 +107,15 @@
 /* ── chapters ── */
 .hero-chapters { position: absolute; inset: 0; pointer-events: none; }
 .hero-chapter {
-  position: absolute; left: 50%; top: 16%; width: min(640px, 88vw);
+  position: absolute; left: 50%; top: 16%; width: min(1000px, 92vw);
   transform: translate(-50%, 12px); text-align: center;
   opacity: 0; transition: opacity 0.7s var(--ease-soft), transform 0.7s var(--ease-soft);
   text-shadow: 0 0 24px var(--maru-white), 0 0 48px var(--maru-white);
+}
+/* soft daylight wash so copy stays readable over the film */
+.hero-chapter::before {
+  content: ''; position: absolute; inset: -48px -80px; z-index: -1;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--maru-white) 72%, transparent), transparent);
 }
 .hero-chapter h2 { font-size: clamp(30px, 4.6vw, 56px); margin-bottom: 10px; }
 .hero-chapter p { font-size: clamp(16px, 1.6vw, 20px); color: var(--maru-ink-soft); margin: 0; }
@@ -127,7 +133,7 @@
 .hero-hint {
   position: absolute; bottom: 28px; left: 0; right: 0; text-align: center; margin: 0;
   font-size: 13px; letter-spacing: 0.08em; color: var(--maru-ink-soft);
-  opacity: calc(1 - var(--p) * 12);
+  opacity: calc(1 - var(--p) * 30); /* gone after ~22vh of scroll, inside the logo intro */
 }
 
 @media (prefers-reduced-motion: reduce) {
