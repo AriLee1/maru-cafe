@@ -4,27 +4,33 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; margin: 0 0 16p
 h2 { font-size: clamp(28px, 4vw, 44px); }
 .eyebrow { text-transform: uppercase; letter-spacing: 0.18em; font-size: 12px; color: var(--maru-oak); margin: 0 0 12px; }
 
+/* No bar: the logo and Play float over the page, so the hero film runs edge to edge.
+   The layer itself lets pointer events through (the hero's sunlight follows the cursor). */
 .topbar {
-  position: sticky; top: 0; z-index: 10;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 10;
   display: flex; justify-content: space-between; align-items: center;
   padding: 16px 24px;
-  background: color-mix(in srgb, var(--maru-white) 85%, transparent);
-  backdrop-filter: blur(8px);
+  pointer-events: none;
 }
-.topbar-logo { font-size: 22px; }
+.topbar > * { pointer-events: auto; }
+/* same soft hanji capsule as Play, so both read over light and dark film frames */
+.topbar-logo {
+  font-size: 20px; line-height: 1;
+  padding: 7px 14px; border-radius: 999px;
+  /*background: color-mix(in srgb, var(--maru-hanji) 88%, transparent);
+  backdrop-filter: blur(6px);*/
+  opacity: 0; visibility: hidden; transform: translateY(-6px);
+  transition: opacity 0.6s var(--ease-soft), transform 0.6s var(--ease-soft), visibility 0s linear 0.6s;
+}
+.topbar.show-logo .topbar-logo {
+  opacity: 1; visibility: visible; transform: none;
+  transition-delay: 0s;
+}
 .topbar nav { display: flex; gap: 20px; font-size: 14px; }
 .topbar nav a { text-decoration: none; }
 .play-link { padding: 6px 12px; border-radius: 999px; background: var(--maru-hanji); }
 
-.hero {
-  min-height: 85vh; display: flex; flex-direction: column; justify-content: center; text-align: center;
-  background: radial-gradient(ellipse at 30% 20%, var(--maru-sun) 0%, transparent 55%);
-}
-.hero h1 { font-size: clamp(64px, 12vw, 160px); }
-.lede { font-size: 20px; color: var(--maru-ink-soft); }
-.scroll-hint { margin-top: 48px; font-size: 13px; color: var(--maru-ink-soft); }
-
-.story p, .signature p { max-width: 620px; font-size: 18px; line-height: 1.7; color: var(--maru-ink-soft); }
+.signature p { max-width: 620px; font-size: 18px; line-height: 1.7; color: var(--maru-ink-soft); }
 .signature { background: var(--maru-hanji); border-radius: var(--radius-l); }
 
 .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; }
@@ -39,22 +45,7 @@ h2 { font-size: clamp(28px, 4vw, 44px); }
 
 .placeholder { border: 2px dashed var(--maru-oak-light); border-radius: var(--radius-l); text-align: center; color: var(--maru-ink-soft); }
 
-.sunclock { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-.sunclock-stage {
-  position: relative; aspect-ratio: 1; border-radius: var(--radius-l); overflow: hidden;
-  background: linear-gradient(180deg, var(--maru-white) 0%, var(--maru-oak-light) 100%);
-}
-.is-closed .sunclock-stage { background: linear-gradient(180deg, #e9d9cf 0%, #b48c74 100%); }
-.lattice-shadow {
-  position: absolute; inset: 15% 20%;
-  transform-origin: bottom center;
-  transition: transform 2s var(--ease-soft);
-  background:
-    repeating-linear-gradient(90deg, rgba(43, 38, 32, 0.18) 0 6px, transparent 6px 48px),
-    repeating-linear-gradient(0deg, rgba(43, 38, 32, 0.18) 0 6px, transparent 6px 48px);
-  filter: blur(2px);
-}
-.status { font-family: var(--font-display); font-size: 26px; margin: 0 0 20px; }
+.visit { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
 .hours-list { list-style: none; padding: 0; margin: 0; }
 .hours-list li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--maru-oak-light); }
 .tz-note { font-size: 12px; color: var(--maru-ink-soft); }
@@ -62,6 +53,6 @@ h2 { font-size: clamp(28px, 4vw, 44px); }
 .footer { display: flex; justify-content: space-between; padding: 40px 24px; border-top: 1px solid var(--maru-oak-light); }
 
 @media (max-width: 720px) {
-  .sunclock { grid-template-columns: 1fr; }
+  .visit { grid-template-columns: 1fr; }
   .topbar nav { gap: 12px; }
 }

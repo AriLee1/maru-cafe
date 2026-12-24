@@ -1,0 +1,143 @@
+/* ───────── Hero: sticky stage, scroll film, sunlight ───────── */
+.hero { position: relative; height: 750vh; padding: 0 !important; max-width: none !important; }
+.hero-stage {
+  --p: 0; --sun-x: 0.4; --sun-y: 0.12;
+  position: sticky; top: 0; height: 100vh; overflow: hidden;
+  background: var(--maru-white);
+  touch-action: pan-y;
+}
+
+/* film */
+.hero-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* placeholder room (until the film exists) — pushes in with scroll */
+.room {
+  position: absolute; inset: 0;
+  transform: scale(calc(1 + var(--p) * 0.75));
+  transform-origin: 50% 62%;
+}
+.room-wall {
+  position: absolute; inset: 0 0 36% 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, var(--maru-white) 0%, transparent 70%),
+    linear-gradient(180deg, var(--maru-white) 0%, var(--maru-hanji) 100%);
+}
+.room-window {
+  position: absolute; left: 9%; top: 9%; width: 24%; height: 47%;
+  border: 10px solid var(--maru-oak-light); border-radius: 4px;
+  background:
+    repeating-linear-gradient(90deg, var(--maru-oak-light) 0 4px, transparent 4px 25%),
+    repeating-linear-gradient(0deg, var(--maru-oak-light) 0 4px, transparent 4px 20%),
+    linear-gradient(180deg, #fffaf0 0%, var(--maru-sun) 100%);
+  box-shadow: 0 0 120px 40px color-mix(in srgb, var(--maru-sun) 45%, transparent);
+}
+.room-window-glow { position: absolute; inset: 0; background: radial-gradient(circle at 60% 30%, #fff 0%, transparent 70%); }
+.room-door {
+  position: absolute; left: 44%; top: 14%; width: 14%; height: 50%;
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(180deg, var(--maru-baekja), var(--maru-hanji));
+  box-shadow: inset 0 0 0 8px var(--maru-white), inset 0 -40px 60px color-mix(in srgb, var(--maru-oak) 12%, transparent);
+}
+.room-floor {
+  position: absolute; left: -30%; right: -30%; bottom: -10%; height: 50%;
+  transform: perspective(700px) rotateX(58deg); transform-origin: top;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(10% - 2px), color-mix(in srgb, var(--maru-oak) 35%, transparent) calc(10% - 2px) 10%),
+    linear-gradient(180deg, var(--maru-oak-light) 0%, color-mix(in srgb, var(--maru-oak) 70%, var(--maru-oak-light)) 100%);
+}
+.room-counter {
+  position: absolute; left: 62%; top: 50%; width: 30%; height: 20%;
+  background: linear-gradient(180deg, var(--maru-oak-light) 0 14%, var(--maru-white) 14% 100%);
+  border-radius: 6px; box-shadow: 0 30px 50px -20px color-mix(in srgb, var(--maru-oak-deep) 35%, transparent);
+}
+.room-plant { position: absolute; width: 9%; aspect-ratio: 1; border-radius: 50%; background: var(--maru-leaf); }
+.room-plant::after {
+  content: ''; position: absolute; left: 18%; right: 18%; top: 85%; height: 70%;
+  background: var(--maru-baekja); border-radius: 30% 30% 45% 45%;
+  box-shadow: inset -8px -6px 0 color-mix(in srgb, var(--maru-ink) 6%, transparent);
+}
+.room-plant--left { left: 36%; top: 46%; }
+.room-plant--right { left: 86%; top: 34%; width: 7%; }
+
+/* ── sunlight layers (all follow --sun-x / --sun-y) ── */
+.sun-glow {
+  display: none;
+  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
+  background: radial-gradient(
+    circle at calc(var(--sun-x) * 100%) calc(var(--sun-y) * 100%),
+    var(--maru-sun) 0%, color-mix(in srgb, var(--maru-sun) 30%, transparent) 30%, transparent 65%);
+}
+.sun-beams {
+  position: absolute; left: calc(var(--sun-x) * 100% - 80vmax); top: calc(var(--sun-y) * 100% - 10vmax);
+  width: 160vmax; height: 160vmax; pointer-events: none;
+  transform-origin: 50% 0;
+  transform: rotate(calc((0.5 - var(--sun-x)) * 50deg));
+  mix-blend-mode: screen; opacity: 0.55;
+  background: repeating-linear-gradient(90deg,
+    transparent 0 6%, color-mix(in srgb, var(--maru-sun) 55%, transparent) 7% 9%,
+    transparent 10% 14%, color-mix(in srgb, #fff 45%, transparent) 15% 16%, transparent 17% 23%);
+  mask-image: radial-gradient(ellipse 30% 55% at 50% 0%, #000 0%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 30% 55% at 50% 0%, #000 0%, transparent 100%);
+  filter: blur(6px);
+}
+/* hanok lattice-window shadow cast on the maru floor */
+.lattice-shadow {
+  position: absolute; left: 18%; bottom: -12%; width: 52%; height: 60%; pointer-events: none;
+  transform:
+    translateX(calc((0.5 - var(--sun-x)) * 40%))
+    perspective(900px) rotateX(62deg)
+    skewX(calc((var(--sun-x) - 0.5) * -70deg));
+  transform-origin: 50% 100%;
+  mix-blend-mode: multiply; opacity: calc(1 - var(--sun-y) * 0.8);
+  background:
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--maru-oak-deep) 45%, transparent) 0 10px, transparent 10px 20%),
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--maru-oak-deep) 45%, transparent) 0 10px, transparent 10px 16%);
+  mask-image: linear-gradient(0deg, #000 0%, transparent 95%);
+  -webkit-mask-image: linear-gradient(0deg, #000 0%, transparent 95%);
+  filter: blur(3px);
+}
+.dust { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; }
+
+/* after closing: evening light */
+.hero-stage.is-evening .room,
+.hero-stage.is-evening .hero-film { filter: sepia(0.25) saturate(1.15) brightness(0.92) hue-rotate(-12deg); }
+.hero-stage.is-evening { --maru-sun: var(--maru-dusk); }
+.hero-stage.is-evening .sun-beams { opacity: 0.35; }
+
+/* ── chapters ── */
+.hero-chapters { position: absolute; inset: 0; pointer-events: none; }
+.hero-chapter {
+  position: absolute; left: 50%; top: 16%; width: min(1000px, 92vw);
+  transform: translate(-50%, 12px); text-align: center;
+  opacity: 0; transition: opacity 0.7s var(--ease-soft), transform 0.7s var(--ease-soft);
+  text-shadow: 0 0 24px var(--maru-white), 0 0 48px var(--maru-white);
+}
+/* soft daylight wash so copy stays readable over the film */
+.hero-chapter::before {
+  content: ''; position: absolute; inset: -48px -80px; z-index: -1;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--maru-white) 72%, transparent), transparent);
+}
+.hero-chapter h2 { font-size: clamp(30px, 4.6vw, 56px); margin-bottom: 10px; }
+.hero-chapter p { font-size: clamp(16px, 1.6vw, 20px); color: var(--maru-ink-soft); margin: 0; }
+.hero-wordmark { font-size: clamp(72px, 13vw, 176px); margin: 0 0 4px; line-height: 1; }
+.hero-cta {
+  display: inline-block; margin-top: 22px; padding: 12px 22px; border-radius: 999px;
+  background: var(--maru-ink); color: var(--maru-white); text-decoration: none; text-shadow: none;
+  pointer-events: auto; font-size: 15px;
+}
+.hero-stage[data-chapter='0'] .hero-chapter[data-index='0'],
+.hero-stage[data-chapter='1'] .hero-chapter[data-index='1'],
+.hero-stage[data-chapter='2'] .hero-chapter[data-index='2'],
+.hero-stage[data-chapter='3'] .hero-chapter[data-index='3'] { opacity: 1; transform: translate(-50%, 0); }
+
+.hero-hint {
+  position: absolute; bottom: 28px; left: 0; right: 0; text-align: center; margin: 0;
+  font-size: 13px; letter-spacing: 0.08em; color: var(--maru-ink-soft);
+  opacity: calc(1 - var(--p) * 30); /* gone after ~22vh of scroll, inside the logo intro */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero { height: 100vh; }
+  .room { transform: none; }
+  .hero-chapter { transition: none; }
+}
