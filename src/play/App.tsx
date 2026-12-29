@@ -6,7 +6,7 @@ const games = [
     emoji: '🥯',
     title: 'Chewy Bagel',
     blurb: 'Press it, pull it, watch it bounce back. That’s the M:ARU chew.',
-    // TODO: React Three Fiber scene with the Higgsfield 3D bagel (GLB) + soft-body squish
+    href: './bagel/',
   },
   {
     id: 'latte',
@@ -27,14 +27,25 @@ export function App() {
         </span>
       </header>
       <main className="play-grid">
-        {games.map((g) => (
-          <article key={g.id} className="game-card">
-            <div className="game-emoji" aria-hidden>{g.emoji}</div>
-            <h2>{g.title}</h2>
-            <p>{g.blurb}</p>
-            <span className="soon">Coming soon</span>
-          </article>
-        ))}
+        {games.map((g) => {
+          const body = (
+            <>
+              <div className="game-emoji" aria-hidden>{g.emoji}</div>
+              <h2>{g.title}</h2>
+              <p>{g.blurb}</p>
+              {g.href ? <span className="play-now">Play</span> : <span className="soon">Coming soon</span>}
+            </>
+          )
+          return g.href ? (
+            <a key={g.id} href={g.href} className="game-card game-card--live">
+              {body}
+            </a>
+          ) : (
+            <article key={g.id} className="game-card">
+              {body}
+            </article>
+          )
+        })}
       </main>
     </div>
   )

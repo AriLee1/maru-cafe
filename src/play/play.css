@@ -6,4 +6,10 @@
 .game-card h2 { font-family: var(--font-display); font-weight: 500; font-size: 32px; margin: 12px 0; }
 .game-card p { color: var(--maru-ink-soft); line-height: 1.6; }
 .game-emoji { font-size: 72px; }
+.game-card--live { display: block; text-decoration: none; transition: transform 0.4s var(--ease-soft); }
+.game-card--live:hover, .game-card--live:focus-visible { transform: translateY(-4px); }
+.play-now {
+  display: inline-block; margin-top: 12px; padding: 10px 22px; border-radius: 999px;
+  background: var(--maru-ink); color: var(--maru-white); font-size: 15px;
+}
 .soon { display: inline-block; margin-top: 12px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--maru-oak); }
