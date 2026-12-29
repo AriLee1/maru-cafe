@@ -1,29 +1,32 @@
 import { menu } from '../../data/menu'
 
 /** Kinds of topping the scene knows how to draw (one InstancedMesh each). */
-export type ToppingKind = 'whiteSesame' | 'blackSesame' | 'onion' | 'salt' | 'blueberry'
+export type ToppingKind = 'whiteSesame' | 'blackSesame' | 'onion' | 'garlic' | 'salt' | 'blueberry'
 
 export type FlavorLook = {
-  /** Dough colors (sRGB hex): crust on top, pale cream on the sides and bottom. */
+  /** Dough colors (sRGB hex): amber crown on top, pale cream on the lower sides and bottom. */
   top: string
   side: string
-  /** Clearcoat strength on the top crust (0–1). */
+  /** Clearcoat strength on the glossy crust (0–1). */
   gloss: number
+  /** Fruit streaks marbled through the dough (sRGB hex), e.g. blueberry. */
+  streak?: string
   toppings: Partial<Record<ToppingKind, number>> // kind → how many
 }
 
-// These are food colors for the 3D dough, not brand colors.
+// Food colors for the 3D dough, not brand colors. New York style: puffed up and very glossy.
 const looks: Record<string, FlavorLook> = {
-  Plain: { top: '#9c5a24', side: '#efd6a6', gloss: 0.3, toppings: {} },
-  Sesame: { top: '#985623', side: '#ecd3a2', gloss: 0.3, toppings: { whiteSesame: 900 } },
+  Plain: { top: '#b8742a', side: '#ecd5a2', gloss: 1, toppings: {} },
+  Sesame: { top: '#b06c26', side: '#ead3a0', gloss: 0.95, toppings: { whiteSesame: 1000 } },
   Everything: {
-    top: '#93531f',
-    side: '#ead0a0',
-    gloss: 0.3,
-    toppings: { whiteSesame: 380, blackSesame: 300, onion: 80, salt: 90 },
+    top: '#ad6924',
+    side: '#e9d2a0',
+    gloss: 0.9,
+    toppings: { whiteSesame: 700, blackSesame: 350, onion: 110, garlic: 70, salt: 90 },
   },
-  Blueberry: { top: '#7b5a5c', side: '#d8c7c3', gloss: 0.3, toppings: { blueberry: 90 } },
-  'Salt Butter': { top: '#a9662b', side: '#f0d9a9', gloss: 0.85, toppings: { salt: 110 } },
+  'Salt Butter': { top: '#bc7a30', side: '#eed8a6', gloss: 1, toppings: { salt: 45 } },
+  // pale lavender-cream dough, a few dark berries half sunk into it
+  Blueberry: { top: '#a3735f', side: '#e4d3d9', gloss: 0.95, streak: '#7a5a86', toppings: { blueberry: 30 } },
 }
 
 /** Bagel flavors, in menu order, straight from the cafe menu (src/data/menu.ts). */

@@ -14,14 +14,17 @@ function CameraRig() {
     const cam = camera as PerspectiveCamera
     const aspect = size.width / size.height
     const half = Math.tan((cam.fov * Math.PI) / 360)
-    const dist = Math.max(1.4 / half, 2.0 / (half * aspect))
+    const dist = Math.max(1.75 / half, 2.25 / (half * aspect))
     cam.position.set(0, 0.62, 0.79).normalize().multiplyScalar(dist)
-    cam.lookAt(0, -0.08, 0)
+    cam.lookAt(0, -0.05, 0)
   }, [camera, size])
   return null
 }
 
-/** If the environment map can't load (offline, CDN down), keep the bagel and drop only the reflections. */
+/** Reflections come from a local HDR (Poly Haven "Lebombo", CC0), not a CDN. */
+const ENV_HDR = `${import.meta.env.BASE_URL}assets/bagel/lebombo_1k.hdr`
+
+/** If the environment map can't load, keep the bagel and drop only the reflections. */
 class Optional extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
   static getDerivedStateFromError() {
@@ -54,12 +57,14 @@ export const BagelScene = memo(function BagelScene({ flavor, reducedMotion, onSq
       style={{ touchAction: 'none' }}
     >
       <CameraRig />
-      <hemisphereLight args={[colors.sky, colors.ground, 0.55]} />
-      <directionalLight position={[2.6, 4.2, 2.2]} intensity={2.3} color={colors.key} />
-      <directionalLight position={[-3, 1.6, -2.4]} intensity={0.45} color={colors.sky} />
+      <hemisphereLight args={[colors.sky, colors.ground, 0.32]} />
+      {/* warm key from the upper left: one big highlight on the left of the crown */}
+      <directionalLight position={[-3.4, 4.6, 2.6]} intensity={2.1} color={colors.key} />
+      {/* faint rim from the opposite side */}
+      <directionalLight position={[3.2, 1.4, -3.6]} intensity={0.6} color={colors.sky} />
       <Optional>
         <Suspense fallback={null}>
-          <Environment preset="apartment" environmentIntensity={0.35} />
+          <Environment files={ENV_HDR} environmentIntensity={0.45} environmentRotation={[0, 3.4, 0]} />
         </Suspense>
       </Optional>
 
