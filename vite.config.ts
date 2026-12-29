@@ -12,6 +12,8 @@ export default defineConfig({
       input: {
         cafe: resolve(__dirname, 'index.html'),
         play: resolve(__dirname, 'play/index.html'),
+        // the only page that loads three / @react-three/*
+        bagel: resolve(__dirname, 'play/bagel/index.html'),
       },
     },
   },
